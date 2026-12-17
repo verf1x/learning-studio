@@ -1,0 +1,4 @@
+* text=auto
+*.cmd text eol=crlf
+*.sh text eol=lf
+**/scripts/impeccable text eol=lf

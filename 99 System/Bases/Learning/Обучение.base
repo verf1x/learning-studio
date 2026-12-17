@@ -1,0 +1,98 @@
+filters:
+  and:
+    - 'file.inFolder("01 Projects")'
+    - '!file.inFolder("99 System/Templates") && !file.hasTag("draft") && draft != true && status != "draft" && progress != "draft" && type != "template"'
+    - '!file.path.contains("/Drafts/") && !file.path.contains("/Черновики/") && !file.path.contains("/Templates/") && !file.path.contains("/Шаблоны/")'
+    - 'if(area, area, if(file.inFolder("01 Projects/DevOps"), "devops", "")) == if(this.area, this.area, "devops")'
+formulas:
+  number: 'if(file.inFolder("01 Projects/DevOps/01 Courses/Катим в прод") && origin == null, number(file.basename.split(" - ")[0]), number(lesson_id))'
+properties:
+  formula.number:
+    displayName: "№"
+  file.name:
+    displayName: Материал
+  note.progress:
+    displayName: Прохождение
+  note.topics:
+    displayName: Темы
+  note.link:
+    displayName: Ссылка
+  note.next_review:
+    displayName: Повторить
+  note.last_review:
+    displayName: Проверка
+  note.mastery:
+    displayName: Уровень
+  note.hints:
+    displayName: Подсказки
+  note.independent:
+    displayName: Самостоятельно
+  note.attempts:
+    displayName: Попытки
+  note.status:
+    displayName: Статус
+views:
+  - type: table
+    name: Курс
+    filters: 'type == "lesson" && (origin == "course" || (origin == null && course == "devops" && file.inFolder("01 Projects/DevOps/01 Courses/Катим в прод")))'
+    order:
+      - formula.number
+      - file.name
+      - progress
+      - link
+    sort:
+      - property: formula.number
+        direction: ASC
+    columnSize:
+      file.name: 400
+  - type: table
+    name: Занятия с агентом
+    filters: '(type == "lesson" && origin == "agent") || (file.inFolder("01 Projects/DevOps/Teach Linux/lessons") && (type == null || type == "lesson") && origin == null && (file.ext == "md" || file.ext == "html"))'
+    order:
+      - file.name
+      - progress
+      - topics
+    sort:
+      - property: file.path
+        direction: ASC
+    columnSize:
+      file.name: 400
+  - type: table
+    name: Практика с подсказками
+    filters: '(type == "lab" || type == "exercise" || type == "project") && hints > 0'
+    order:
+      - file.name
+      - attempts
+      - hints
+      - independent
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 400
+  - type: table
+    name: К повторению
+    filters: 'type == "skill" && next_review != null && next_review != "" && date(next_review) <= today()'
+    order:
+      - file.name
+      - next_review
+      - mastery
+      - last_review
+    sort:
+      - property: next_review
+        direction: ASC
+    columnSize:
+      file.name: 400
+  - type: table
+    name: Навыки без проверки
+    filters: 'type == "skill" && (last_review == null || evidence.isEmpty())'
+    order:
+      - file.name
+      - topics
+      - mastery
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 400

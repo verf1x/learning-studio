@@ -1,0 +1,2 @@
+scripts/impeccable.cmd text eol=crlf
+scripts/impeccable text eol=lf

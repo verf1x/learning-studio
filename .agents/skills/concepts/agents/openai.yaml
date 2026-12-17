@@ -1,0 +1,6 @@
+interface:
+  display_name: "Общие понятия"
+  short_description: "Выделить переносимые принципы и связать их с примерами"
+  default_prompt: "Используй $concepts для выделения общих принципов из указанных заметок."
+policy:
+  allow_implicit_invocation: false

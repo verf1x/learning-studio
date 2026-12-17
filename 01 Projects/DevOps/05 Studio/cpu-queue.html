@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три процесса и очередь на CPU</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#172331);font:16px/1.48 var(--font-sans,system-ui);font-variant-numeric:tabular-nums;--line:var(--border,#c5ced5);--dim:var(--muted-foreground,#526174);--run:#126a61;--wait:#ad540d;--paper:var(--background,#fff);--ink:var(--foreground,#172331)}
+@media(prefers-color-scheme:dark){body{--paper:var(--background,#17191c);--ink:var(--foreground,#f0f3f5);--line:var(--border,#4c555c);--dim:var(--muted-foreground,#bcc5cf);--run:#73daca;--wait:#ffb26b;background:var(--paper);color:var(--ink)}}
+h1{font-size:clamp(21px,4.2vw,29px);line-height:1.18;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 16px;max-width:65ch}
+.bar,.key,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{margin:20px 0 16px;justify-content:space-between}
+button,select{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius,7px);padding:6px 12px;min-height:38px}
+button:hover,select:hover{background:var(--accent,#eaf1f5);color:var(--accent-foreground,#16212a)}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px}
+#cpus{display:flex;gap:4px}#cpus button{width:40px;padding:4px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#reset{border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.key{color:var(--dim);font-size:13px;gap:16px;margin:6px 0 10px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:18px;height:12px}
+.run{background:var(--run);color:var(--paper)}
+.wait{color:var(--wait);background:color-mix(in srgb,var(--wait) 12%,var(--paper));display:grid;place-items:center}.wait:before{content:"";height:10px;width:3px;border-inline:2px solid currentColor}.key .wait:before{height:8px}
+figure{margin:0;border-block:1px solid var(--line);padding:12px 0 16px}
+#chart{display:grid;grid-template-columns:52px repeat(12,minmax(0,1fr));gap:5px 3px;align-items:center;padding:2px 3px 4px 0}
+#chart b,#chart small{font-size:13px;font-weight:550}
+#chart small{text-align:center;color:var(--dim)}
+#chart .cell{height:36px;border-radius:2px;display:grid;place-items:center;font:600 14px var(--font-mono,monospace)}
+#chart .sel{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink);z-index:1}
+#chart .now{color:var(--ink);font-weight:750}
+#time{--half:calc((100% - 91px)/24);width:calc(100% - 42px - 2 * var(--half));margin:8px 0 4px calc(47px + var(--half));accent-color:var(--ink);cursor:ew-resize}
+figcaption{margin-top:8px;font-size:14px}
+#summary{margin:16px 0;font-size:16px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:550;cursor:pointer}
+details p{margin:10px 0;font-size:15px}
+code{font:600 .94em var(--font-mono,monospace)}
+#result{color:var(--ink)}
+@media(max-width:470px){body{font-size:15px}.bar,.controls{gap:6px}#reset{padding:4px}#chart{grid-template-columns:36px repeat(12,minmax(0,1fr));gap:6px 2px}#chart .cell{font-size:12px;height:31px}#chart small{font-size:11px}#time{--half:calc((100% - 63px)/24);width:calc(100% - 25px - 2 * var(--half));margin-left:calc(30px + var(--half))}.key{gap:8px;font-size:12px}}
+</style>
+<main>
+<h1>Всегда ли при 100% CPU есть очередь?</h1>
+<p>Три цикла Bash постоянно требуют процессорного времени. Сравни два и три vCPU. Меняется ли загрузка, когда исчезает очередь?</p>
+<div class="bar"><div class="controls"><b id="label">vCPU</b><div id="cpus" role="group" aria-labelledby="label"></div></div><button id="reset">Сбросить</button></div>
+<figure>
+<div class="key"><span><i class="run"></i>Работает на CPU с этим номером</span><span><i class="wait"></i>Ждёт</span></div>
+<div style="cursor:pointer" id="chart" aria-hidden="true"></div>
+<input type="range" min="1" max="12" value="1" id="time" aria-label="Выбрать шаг на шкале времени">
+<figcaption id="moment" aria-live="polite"></figcaption>
+</figure>
+<p id="summary" aria-live="polite"></p>
+<details id="practice"><summary>Проверить себя</summary>
+<p id="question"></p>
+<div class="controls"><select id="answer" aria-label="Сколько процессов ждут"><option value="">Ждут…</option><option value="0">0 процессов</option><option value="1">1 процесс</option><option value="2">2 процесса</option><option value="3">3 процесса</option></select><button id="check">Проверить</button></div>
+<p role="status" id="result"></p>
+<details id="hint"><summary>Подсказка</summary><p>На одном vCPU в каждый момент выполняется один процесс. Сколько из трёх поместится одновременно?</p></details>
+</details>
+<details><summary>Как это связано с vmstat?</summary>
+<p>В нашем опыте <code>r = 3</code> при любом числе vCPU. В этот счётчик входят и работающие процессы, и те, что готовы выполняться. Меняется доля простоя <code>id</code>.</p>
+<p>Сравни два и три vCPU. В обоих случаях <code>id = 0%</code>, но очередь есть только при двух. Поэтому одной загрузки CPU для диагноза мало.</p>
+<p>Здесь время разбито на равные шаги. Процессы получают CPU по кругу, другие задачи и задержки не учитываются. В Linux порядок и длительность выполнения могут отличаться.</p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let n=2,q=0,done=false;
+const names=['A','B','C'],scenarios=[3,1,4];
+function cpu(t,p){
+ const k=Math.min(n,3),slot=(p-t*k%3+3)%3;
+ return slot<k?slot+1:0;
+}
+function draw(){
+ const t=+$('time').value-1,k=Math.min(n,3),busy=[],waiting=[];
+ let html='<b>Шаг</b>';
+ for(let i=0;i<12;i++)html+='<small class="'+(i===t?'now':'')+'">'+(i+1)+'</small>';
+ names.forEach((name,p)=>{
+  const slot=cpu(t,p);
+  if(slot)busy.push(name+' на CPU '+slot);else waiting.push(name);
+  html+='<b>'+name+'</b>';
+  for(let i=0;i<12;i++){
+   const j=cpu(i,p);
+   html+='<div class="cell '+(j?'run':'wait')+(i===t?' sel':'')+'" data-t="'+i+'">'+(j||'')+'</div>';
+  }
+ });
+ $('chart').innerHTML=html;
+ $('moment').textContent='Шаг '+(t+1)+'. '+busy.join(', ')+'. '+(waiting.length?waiting.join(' и ')+(waiting.length===1?' ждёт.':' ждут.'):'Очереди нет.');
+ $('summary').innerHTML='<b>Загрузка CPU '+(k/n*100)+'%.</b> '+['','Каждый процесс работает 4 шага из 12 и ждёт остальные 8.','Каждый процесс работает 8 шагов из 12 и ждёт 4.','Все три процесса работают без ожидания. Загрузка осталась такой же, как при двух vCPU.','Три процесса работают без ожидания. Четвёртый vCPU простаивает.'][n];
+ [...$('cpus').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-1)));
+}
+for(let i=1;i<=4;i++){
+ const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label',i+' vCPU');b.onclick=()=>{n=i;draw()};$('cpus').append(b);
+}
+$('chart').onclick=e=>{if(e.target.dataset.t!==undefined){$('time').value=+e.target.dataset.t+1;draw()}};
+$('time').oninput=draw;
+function ask(){
+ done=false;$('hint').open=false;$('answer').disabled=false;$('answer').value='';$('result').textContent='';
+ $('question').textContent='Сколько процессов из трёх будут ждать, если число vCPU равно '+scenarios[q]+'?';
+ $('check').textContent='Проверить';
+}
+$('check').onclick=()=>{
+ if(done){q=(q+1)%3;ask();return}
+ if(!$('answer').value){$('result').textContent='Сначала выбери число.';return}
+ n=scenarios[q];draw();const w=Math.max(0,3-n);
+ $('result').textContent=(+$('answer').value===w?'Верно. ':'Посмотри на выделенный столбец. ')+['','Один процесс работает, два ждут.','','У каждого процесса есть свой vCPU. Никто не ждёт.','Никто не ждёт. Один vCPU свободен.'][n];
+ done=true;$('answer').disabled=true;$('check').textContent=q===2?'Повторить':'Дальше';
+};
+$('reset').onclick=()=>{n=2;q=0;$('time').value=1;document.querySelectorAll('details').forEach(d=>d.open=false);ask();draw()};
+ask();draw();
+</script></html>
