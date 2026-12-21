@@ -1,0 +1,56 @@
+{
+  "scene": "anatomy",
+  "object": "nvme",
+  "name": "SSD формата M.2",
+  "width": 900,
+  "height": 248,
+  "layout": "wide",
+  "anchors": {
+    "flash": [
+      242,
+      39
+    ],
+    "controller": [
+      640,
+      50
+    ],
+    "mount": [
+      45,
+      147
+    ],
+    "connector": [
+      862,
+      213
+    ]
+  },
+  "topic": "Оборудование   /   SSD формата M.2",
+  "title": "Где SSD хранит данные?",
+  "parts": [
+    {
+      "anchor": "flash",
+      "label": "NAND",
+      "note": "Хранит данные",
+      "side": "top"
+    },
+    {
+      "anchor": "controller",
+      "label": "Контроллер",
+      "note": "Управляет памятью",
+      "side": "top"
+    },
+    {
+      "anchor": "mount",
+      "label": "Крепление",
+      "note": "Место под винт",
+      "side": "bottom"
+    },
+    {
+      "anchor": "connector",
+      "label": "Контакты",
+      "note": "Разъём M.2",
+      "side": "bottom"
+    }
+  ],
+  "key": "M.2   /   Пример накопителя NVMe",
+  "summary": "Данные остаются в NAND даже после отключения питания."
+}

@@ -1,0 +1,13 @@
+{
+ "scene":"timeline","title":"Какое окно выбрать для ошибки 503?",
+ "topic":"journalctl   /   6 декабря 2026 · UTC",
+ "axis":{"start":0,"end":20,"step":5,"unit":"с","clock":"12:30:00"},
+ "focus":[5,15],
+ "events":[
+   {"at":5,"label":"--since"},
+   {"at":10,"label":"HTTP 503","active":true},
+   {"at":15,"label":"--until"}
+ ],
+ "key":"api.service   /   12:30:05 — 12:30:15 UTC",
+ "summary":"Берём по 5 секунд до и после ошибки. Обе границы входят в окно."
+}

@@ -1,0 +1,18 @@
+{
+ "scene":"architecture","title":"Куда попадает запрос браузера?","topic":"Веб-приложение   /   Пример маршрутизации",
+ "nodes":[
+  {"id":"client","label":"Браузер","icon":"laptop"},
+  {"id":"proxy","label":"Прокси","detail":"nginx","icon":"server"},
+  {"id":"files","label":"Статика","detail":"CSS, JS","icon":"folder"},
+  {"id":"app","label":"Приложение","detail":"API","icon":"boxes","active":true},
+  {"id":"db","label":"База","detail":"PostgreSQL","icon":"database"}
+ ],
+ "edges":[
+  {"from":"client","to":"proxy","active":true},
+  {"from":"proxy","to":"files","label":"/assets"},
+  {"from":"proxy","to":"app","label":"/api","active":true},
+  {"from":"app","to":"db","active":true}
+ ],
+ "key":"GET /api/users",
+ "summary":"Прокси передаёт запрос приложению, а оно читает базу."
+}

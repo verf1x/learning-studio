@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="244" viewBox="0 0 920 244">
+<title>Штекер Ethernet</title>
+<defs><linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#c5beb2"/></linearGradient><linearGradient id="dark" x2="0" y2="1"><stop stop-color="#514c44"/><stop offset="1" stop-color="#302d28"/></linearGradient><linearGradient id="blade" x2="1" y2=".6"><stop stop-color="#57534b"/><stop offset="1" stop-color="#aaa193"/></linearGradient><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#ffad70"/><stop offset="1" stop-color="#cc4b22"/></linearGradient></defs>
+<rect x="10" y="83" width="398" height="117" rx="17" fill="url(#dark)" stroke="#39352f" stroke-width="4"/>
+<rect x="199" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<rect x="222" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<rect x="245" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<rect x="268" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<rect x="291" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<rect x="314" y="70" width="16" height="144" rx="6" fill="#8d8579" stroke="#39352f" stroke-width="3"/>
+<path d="M338 64H858L899 86V208H338Z" stroke="#39352f" stroke-width="5" fill="url(#metal)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M397 65L361 26H403L495 41H690L723 65Z" stroke="#39352f" stroke-width="5" fill="#c7c0b4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="374" y="87" width="418" height="101" rx="9" fill="#b7b2a7" stroke="#8d8579" stroke-width="3"/>
+<path d="M400 108H510L657 92H819" stroke="#fbfaf7" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 116H510L657 105H819" stroke="#d65326" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 124H510L657 118H819" stroke="#d8d1c4" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 132H510L657 131H819" stroke="#57574d" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 140H510L657 144H819" stroke="#fbfaf7" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 148H510L657 157H819" stroke="#d65326" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 156H510L657 170H819" stroke="#39352f" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 164H510L657 183H819" stroke="#8d8579" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="421" y="85" width="43" height="105" rx="4" fill="#d8d1c4" stroke="#39352f" stroke-width="4"/>
+<rect x="812" y="87" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="101" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="115" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="129" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="143" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="157" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="171" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+<rect x="812" y="185" width="81" height="10" rx="2" fill="#e3b571" stroke="#39352f" stroke-width="2"/>
+</svg>

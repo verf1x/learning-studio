@@ -1,0 +1,15 @@
+{
+ "scene":"graph","title":"Когда можно собрать отчёт?","topic":"CI   /   Зависимости задач",
+ "nodes":[
+  {"id":"build","label":"Сборка","icon":"box"},
+  {"id":"unit","label":"Модульные тесты","icon":"file-code"},
+  {"id":"integration","label":"Интеграционные тесты","icon":"boxes"},
+  {"id":"report","label":"Отчёт","icon":"list-checks","active":true}
+ ],
+ "edges":[
+  {"from":"build","to":"unit"},{"from":"build","to":"integration"},
+  {"from":"unit","to":"report"},{"from":"integration","to":"report"}
+ ],
+ "key":"Сборка → две проверки → отчёт",
+ "summary":"Проверки могут идти параллельно. Отчёт ждёт обе."
+}

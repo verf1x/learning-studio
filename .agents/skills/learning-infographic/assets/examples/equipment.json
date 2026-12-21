@@ -1,0 +1,12 @@
+{
+ "scene":"object-grid",
+ "title":"Компьютеры и сетевое оборудование",
+ "topic":"Learning Studio   /   Библиотека SVG",
+ "rows":[
+  ["laptop","desktop","motherboard"],
+  ["cpu","gpu","hdd"],
+  ["ram","nvme"],
+  ["rack-server","switch"],
+  ["router-panel","ethernet-plug"]
+ ]
+}

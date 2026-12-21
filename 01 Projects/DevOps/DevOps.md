@@ -3,19 +3,15 @@ area: "devops"
 ---
 # DevOps
 
-Научиться диагностировать работу сервиса и проверять результат.
+Научиться находить причину сбоя сервиса и проверять исправление.
 
-[[01 Projects/DevOps/DevOps-Ops-SRE-Roadmap|Программа]] · [[01 Projects/DevOps/Источники|Источники]] · [[01 Projects/DevOps/Progress|Прогресс]] · [[99 System/Learning/Orca|Команды Orca]]
+[[01 Projects/DevOps/Roadmap|Программа]] · [[01 Projects/DevOps/Sources|Источники]] · [[01 Projects/DevOps/Progress|Прогресс]] · [[99 System/Learning/Orca|Команды Orca]]
 
 ## Продолжить
 
 > Продолжим изучать «DevOps». У меня 40 минут.
 
 ![[01 Projects/DevOps/Progress#Сейчас]]
-
-## Тренажёры
-
-[[01 Projects/DevOps/05 Studio/packet-route.html|Напрямую или через шлюз?]] · [[01 Projects/DevOps/05 Studio/cpu-queue.html|Очередь на CPU]]
 
 ## Курс
 
@@ -36,3 +32,7 @@ area: "devops"
 ### Практика с подсказками
 
 ![[99 System/Bases/Learning/Обучение.base#Практика с подсказками]]
+
+## Тренажёры
+
+[[01 Projects/DevOps/05 Studio/packet-route.html|Маршрут пакета]] · [[01 Projects/DevOps/05 Studio/cpu-queue.html|Очередь CPU]]

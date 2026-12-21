@@ -1,0 +1,12 @@
+{
+ "scene":"code-breakdown","topic":"Python   /   Обработчик HTTP","title":"Почему клиент не дождался ответа?",
+ "source":"def do_GET(self):\n    sleep(2)\n    self.send_response(503)\n    self.end_headers()",
+ "parts":[
+  {"match":"do_GET","label":"Обработка GET"},
+  {"match":"sleep(2)","label":"Пауза на 2 секунды"},
+  {"match":"send_response(503)","label":"Подготовка статуса 503"},
+  {"match":"end_headers()","label":"Отправка заголовков"}
+ ],
+ "key":"curl --max-time 1",
+ "summary":"Клиент ждёт одну секунду. Сервер делает паузу на две."
+}

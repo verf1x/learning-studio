@@ -1,0 +1,1 @@
+{"scene":"window","title":"Какой запрос попадёт в выборку?","topic":"journalctl","bounds":["--since","--until"],"events":["/old-probe","/healthz","/later-probe"],"method":"GET","result":"404","caption":"Обе границы входят в выборку."}

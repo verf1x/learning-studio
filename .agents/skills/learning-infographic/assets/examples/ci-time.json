@@ -1,0 +1,14 @@
+{
+ "scene":"swimlanes","title":"Когда начнётся сборка отчёта?",
+ "topic":"CI   /   Условные длительности",
+ "axis":{"start":0,"end":10,"step":1,"unit":"мин"},
+ "lanes":[
+  {"name":"Сборка","icon":"box","spans":[{"start":0,"end":2,"label":"2 мин"}]},
+  {"name":"Модульные","icon":"file-code","spans":[{"start":2,"end":5,"label":"3 мин"}]},
+  {"name":"Интеграционные","icon":"boxes","spans":[{"start":2,"end":8,"label":"6 мин","active":true}]},
+  {"name":"Отчёт","icon":"list-checks","spans":[{"start":8,"end":10,"label":"2 мин"}]}
+ ],
+ "marker":8,
+ "key":"2 + max(3, 6) + 2 = 10 мин",
+ "summary":"Отчёт начнётся через 8 минут, когда закончатся все тесты."
+}

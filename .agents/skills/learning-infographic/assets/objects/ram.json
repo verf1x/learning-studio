@@ -1,0 +1,56 @@
+{
+  "scene": "anatomy",
+  "object": "ram",
+  "name": "Модуль памяти DIMM",
+  "width": 1000,
+  "height": 244,
+  "layout": "wide",
+  "anchors": {
+    "chip": [
+      203,
+      47
+    ],
+    "board": [
+      750,
+      14
+    ],
+    "contacts": [
+      245,
+      222
+    ],
+    "notch": [
+      528,
+      207
+    ]
+  },
+  "topic": "Оборудование   /   Модуль памяти DIMM",
+  "title": "Как устроена планка памяти?",
+  "parts": [
+    {
+      "anchor": "chip",
+      "label": "Микросхемы",
+      "note": "Хранят данные",
+      "side": "top"
+    },
+    {
+      "anchor": "board",
+      "label": "Плата",
+      "note": "Соединяет компоненты",
+      "side": "top"
+    },
+    {
+      "anchor": "contacts",
+      "label": "Контакты",
+      "note": "Соединение со слотом",
+      "side": "bottom"
+    },
+    {
+      "anchor": "notch",
+      "label": "Ключ",
+      "note": "Вырез для ориентации",
+      "side": "bottom"
+    }
+  ],
+  "key": "DIMM   /   Вид со стороны микросхем",
+  "summary": "Вырез на плате совмещается с выступом в слоте."
+}

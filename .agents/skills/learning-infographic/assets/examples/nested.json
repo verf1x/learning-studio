@@ -1,0 +1,21 @@
+{
+ "scene":"nested","title":"Где обрабатывается запрос?","topic":"Веб-сервис   /   Сеть и контейнеры",
+ "groups":[
+  {"id":"net","label":"Приватная сеть","icon":"network"},
+  {"id":"web","label":"Сервер приложений","icon":"server","parent":"net"},
+  {"id":"data","label":"Сервер БД","icon":"server","parent":"net"}
+ ],
+ "nodes":[
+  {"id":"client","label":"Браузер","icon":"laptop"},
+  {"id":"proxy","label":"Прокси","detail":"nginx","icon":"box","group":"web"},
+  {"id":"app","label":"API","detail":"app:8080","icon":"box","group":"web","active":true},
+  {"id":"db","label":"PostgreSQL","detail":"db:5432","icon":"database","group":"data"}
+ ],
+ "edges":[
+  {"from":"client","to":"proxy","active":true},
+  {"from":"proxy","to":"app","active":true},
+  {"from":"app","to":"db","active":true}
+ ],
+ "key":"GET /api/users",
+ "summary":"Прокси и API работают на одном сервере, база — на другом."
+}

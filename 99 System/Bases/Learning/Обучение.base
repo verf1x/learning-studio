@@ -5,7 +5,7 @@ filters:
     - '!file.path.contains("/Drafts/") && !file.path.contains("/Черновики/") && !file.path.contains("/Templates/") && !file.path.contains("/Шаблоны/")'
     - 'if(area, area, if(file.inFolder("01 Projects/DevOps"), "devops", "")) == if(this.area, this.area, "devops")'
 formulas:
-  number: 'if(file.inFolder("01 Projects/DevOps/01 Courses/Катим в прод") && origin == null, number(file.basename.split(" - ")[0]), number(lesson_id))'
+  number: 'number(lesson_id)'
 properties:
   formula.number:
     displayName: "№"
@@ -34,7 +34,7 @@ properties:
 views:
   - type: table
     name: Курс
-    filters: 'type == "lesson" && (origin == "course" || (origin == null && course == "devops" && file.inFolder("01 Projects/DevOps/01 Courses/Катим в прод")))'
+    filters: 'type == "lesson" && origin == "course"'
     order:
       - formula.number
       - file.name
@@ -47,7 +47,7 @@ views:
       file.name: 400
   - type: table
     name: Занятия с агентом
-    filters: '(type == "lesson" && origin == "agent") || (file.inFolder("01 Projects/DevOps/Teach Linux/lessons") && (type == null || type == "lesson") && origin == null && (file.ext == "md" || file.ext == "html"))'
+    filters: 'type == "lesson" && origin == "agent"'
     order:
       - file.name
       - progress

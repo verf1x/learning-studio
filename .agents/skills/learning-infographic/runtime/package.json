@@ -1,0 +1,5 @@
+{
+  "name":"learning-studio-renderer",
+  "private":true,
+  "dependencies":{"elkjs":"0.12.2","playwright-core":"1.62.1"}
+}

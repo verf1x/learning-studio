@@ -1,0 +1,7 @@
+{
+ "scene":"exchange","title":"Как клиент получает IP-адрес?","topic":"DHCP   /   DORA",
+ "actors":[["laptop","Клиент"],["server","Сервер"]],
+ "messages":[["left","Discover","Ищет DHCP-сервер"],["right","Offer","Предлагает адрес"],["left","Request","Запрашивает этот адрес"],["right","ACK","Подтверждает выдачу"]],
+ "key":"Discover → Offer → Request → ACK",
+ "summary":"Клиент получает настройки вместе с подтверждением."
+}

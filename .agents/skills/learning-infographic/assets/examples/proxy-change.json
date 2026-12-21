@@ -1,0 +1,15 @@
+{
+ "scene":"before-after","title":"Как прокси меняет путь запроса?","topic":"Веб-приложение   /   Маршрут запроса",
+ "nodes":[
+  {"id":"client","label":"Браузер","icon":"laptop"},
+  {"id":"proxy","label":"Прокси","icon":"server","before":null,"after":"nginx"},
+  {"id":"api","label":"API","icon":"boxes","detail":"app:8080"}
+ ],
+ "edges":[
+  {"from":"client","to":"api","phase":"before"},
+  {"from":"client","to":"proxy","phase":"after"},
+  {"from":"proxy","to":"api","phase":"after"}
+ ],
+ "key":"GET /api/users",
+ "summary":"Теперь запрос к API проходит через nginx."
+}

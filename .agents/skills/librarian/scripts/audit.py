@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 TEMPLATES = "99 System/Templates/"
-LEGACY = "01 Projects/DevOps/01 Courses/Катим в прод/"
+
 # Return findings, not page contents. No user text is executed as code.
 INDEX = r"""
 (()=>{
@@ -43,7 +43,7 @@ INDEX = r"""
 
 def live_index(root):
     cmd = "obsidian.com" if os.name == "nt" else "obsidian"
-    proc = subprocess.run([cmd, f"vault={root.name}", "eval", "code=" + INDEX],
+    proc = subprocess.run([cmd, "vault=" + ROOT.name, "eval", "code=" + INDEX],
                           capture_output=True, timeout=30, encoding="utf-8", check=True)
     path, rows, missing = json.loads(proc.stdout.strip().removeprefix("=> "))
     if Path(path).resolve() != root:
@@ -86,17 +86,17 @@ def properties(text, is_base):
 
 def check_studio(path, data, area, add):
     kind = data.get("type")
-    legacy = path.startswith(LEGACY) and data.get("course") == "devops"
+
     if kind not in ("skill", "assessment", "lesson", "lab", "exercise", "project", "session"):
         return
-    if not legacy and data.get("area") != area:
+    if data.get("area") != area:
         add("area",path,"Ожидалось area: "+area)
-    if not legacy and not isinstance(data.get("topics"),list):
+    if not isinstance(data.get("topics"),list):
         add("topics",path,"Проверь список topics")
     if kind == "lesson":
         if data.get("progress") not in ("todo","in-progress","done"):
             add("progress",path,"Проверь progress")
-        if data.get("origin") == "course" and not legacy and not isinstance(data.get("lesson_id"),str):
+        if data.get("origin") == "course" and not isinstance(data.get("lesson_id"),str):
             add("lesson_id",path,"У нового урока номер должен быть строкой")
     elif kind == "skill":
         level=data.get("mastery")
@@ -132,7 +132,7 @@ def audit(root, scope, live=True):
     target=(root/scope).resolve()
     if not target.is_relative_to(root) or not target.exists() or any(
             x.startswith(".") for x in target.relative_to(root).parts):
-        raise ValueError("Укажи существующую заметку или папку внутри хранилища")
+        raise ValueError("Укажи существующую заметку или папку внутри проекта")
     prefix=target.relative_to(root).as_posix()
     def selected(p):
         return prefix=="." or p==prefix or p.startswith(prefix+"/")
@@ -187,7 +187,7 @@ def audit(root, scope, live=True):
         try:
             for finding in live_index(root):
                 if not finding[1].startswith(TEMPLATES): add(*finding)
-            state=f"Obsidian {root.name}"
+            state="Obsidian"
         except (OSError,subprocess.SubprocessError,ValueError) as exc:
             state="ссылки не проверены ("+type(exc).__name__+")"
     return dict(scope=prefix,files=dict(counts),index=state,inbox=sorted(inbox),

@@ -1,0 +1,6 @@
+{
+ "scene":"steps","title":"Когда появляется новый PID?","topic":"Linux   /   Запуск sleep",
+ "steps":[["terminal","Родитель","Bash · PID 2407"],["git-branch","После fork()","Bash · PID 2440"],["clock","После execve()","sleep · PID 2440"]],
+ "key":"fork() → execve()",
+ "summary":"fork() создаёт процесс, execve() сохраняет его PID."
+}

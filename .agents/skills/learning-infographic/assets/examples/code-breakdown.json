@@ -1,0 +1,11 @@
+{
+ "scene":"code-breakdown","topic":"Linux   /   Диагностика сети","title":"Как проверить порт 18084?",
+ "source":"ss -lnt 'sport = :18084'",
+ "parts":[
+  {"match":"ss","label":"Утилита","note":"Показывает сокеты"},
+  {"match":"-lnt","label":"Три флага","note":"LISTEN, числа, TCP"},
+  {"match":"'sport = :18084'","label":"Фильтр","note":"Локальный порт 18084"}
+ ],
+ "key":"-l слушающие   ·   -n числовой вывод   ·   -t TCP",
+ "summary":"LISTEN подтверждает, что локальный TCP-сокет слушает порт."
+}

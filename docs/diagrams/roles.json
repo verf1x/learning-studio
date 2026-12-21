@@ -1,0 +1,59 @@
+{
+  "scene": "tree",
+  "direction": "DOWN",
+  "title": "Кого подключает наставник?",
+  "topic": "Learning Studio   /   Роли",
+  "nodes": [
+    {
+      "id": "m",
+      "label": "Наставник",
+      "detail": "Mentor",
+      "icon": "route",
+      "active": true
+    },
+    {
+      "id": "r",
+      "label": "Источники",
+      "detail": "Researcher",
+      "icon": "search"
+    },
+    {
+      "id": "s",
+      "label": "Опыты",
+      "detail": "Studio",
+      "icon": "monitor"
+    },
+    {
+      "id": "p",
+      "label": "Задачи",
+      "detail": "Practice Engineer",
+      "icon": "list-checks"
+    },
+    {
+      "id": "e",
+      "label": "Экзамен",
+      "detail": "Examiner",
+      "icon": "shield-check"
+    }
+  ],
+  "edges": [
+    {
+      "from": "m",
+      "to": "r"
+    },
+    {
+      "from": "m",
+      "to": "s"
+    },
+    {
+      "from": "m",
+      "to": "p"
+    },
+    {
+      "from": "m",
+      "to": "e"
+    }
+  ],
+  "key": "Examiner   /   Отдельный чат",
+  "summary": "На экзамен передают задание, критерий и ответ без истории."
+}

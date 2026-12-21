@@ -1,0 +1,56 @@
+{
+  "scene": "anatomy",
+  "object": "ethernet-plug",
+  "name": "Штекер Ethernet",
+  "width": 920,
+  "height": 244,
+  "layout": "wide",
+  "anchors": {
+    "clip": [
+      602,
+      38
+    ],
+    "pins": [
+      864,
+      86
+    ],
+    "boot": [
+      265,
+      211
+    ],
+    "wires": [
+      620,
+      177
+    ]
+  },
+  "topic": "Оборудование   /   Штекер Ethernet",
+  "title": "Как устроен штекер Ethernet?",
+  "parts": [
+    {
+      "anchor": "clip",
+      "label": "Защёлка",
+      "note": "Удерживает штекер",
+      "side": "top"
+    },
+    {
+      "anchor": "pins",
+      "label": "Контакты",
+      "note": "Сопрягаются с портом",
+      "side": "top"
+    },
+    {
+      "anchor": "boot",
+      "label": "Защитный хвостовик",
+      "note": "Снижает перегиб",
+      "side": "bottom"
+    },
+    {
+      "anchor": "wires",
+      "label": "Жилы",
+      "note": "Проводят сигнал",
+      "side": "bottom"
+    }
+  ],
+  "key": "8P8C   /   Условный разрез",
+  "summary": "Цвета жил условные. Схема показывает устройство штекера."
+}

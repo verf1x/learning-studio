@@ -1,0 +1,14 @@
+{
+ "scene":"nested","title":"Где находятся данные HTTP?","topic":"Сети   /   Пример HTTP без TLS",
+ "groups":[
+  {"id":"frame","label":"Кадр Ethernet","icon":"ethernet-port"},
+  {"id":"packet","label":"Пакет IPv4","parent":"frame","icon":"network"},
+  {"id":"segment","label":"Сегмент TCP","parent":"packet","icon":"box"}
+ ],
+ "nodes":[
+  {"id":"request","label":"Запрос HTTP","detail":"GET /healthz HTTP/1.1","icon":"file-text","group":"segment","active":true}
+ ],
+ "edges":[],
+ "key":"Ethernet → IPv4 → TCP → HTTP",
+ "summary":"В этом примере запрос целиком помещается в один сегмент."
+}

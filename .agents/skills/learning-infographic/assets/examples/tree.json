@@ -1,0 +1,16 @@
+{
+ "scene":"tree","direction":"DOWN","title":"Кто запустил процесс 5211?","topic":"Linux   /   Дерево процессов",
+ "nodes":[
+  {"id":"shell","label":"Bash","detail":"PID 2218","icon":"terminal"},
+  {"id":"one","label":"timeout","detail":"PID 5205","icon":"timer"},
+  {"id":"two","label":"timeout","detail":"PID 5206","icon":"timer"},
+  {"id":"three","label":"timeout","detail":"PID 5207","icon":"timer","active":true},
+  {"id":"loop","label":"Bash","detail":"PID 5211","icon":"terminal","active":true}
+ ],
+ "edges":[
+  {"from":"shell","to":"one"},{"from":"shell","to":"two"},
+  {"from":"shell","to":"three","active":true},{"from":"three","to":"loop","active":true}
+ ],
+ "key":"PID 5211   /   PPID 5207",
+ "summary":"Родитель процесса 5211 — timeout с PID 5207."
+}

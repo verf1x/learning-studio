@@ -1,0 +1,75 @@
+{
+  "scene": "nested",
+  "topic": "Learning Studio   /   Устройство",
+  "title": "Как устроена студия?",
+  "groups": [
+    {
+      "id": "skills",
+      "label": "Скиллы",
+      "icon": "layers"
+    },
+    {
+      "id": "data",
+      "label": "Учебный проект",
+      "icon": "folder"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "label": "Ученик",
+      "detail": "Чат",
+      "icon": "laptop"
+    },
+    {
+      "id": "mentor",
+      "label": "Наставник",
+      "detail": "learning-studio",
+      "group": "skills",
+      "icon": "route",
+      "active": true
+    },
+    {
+      "id": "visual",
+      "label": "Схемы и видео",
+      "group": "skills",
+      "icon": "monitor"
+    },
+    {
+      "id": "plan",
+      "label": "Программа",
+      "detail": "Следующий шаг",
+      "group": "data",
+      "icon": "map"
+    },
+    {
+      "id": "proof",
+      "label": "Проверки",
+      "detail": "Навыки",
+      "group": "data",
+      "icon": "list-checks"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "mentor",
+      "active": true
+    },
+    {
+      "from": "mentor",
+      "to": "visual"
+    },
+    {
+      "from": "mentor",
+      "to": "plan",
+      "active": true
+    },
+    {
+      "from": "mentor",
+      "to": "proof"
+    }
+  ],
+  "key": "Чат → занятие → записи проекта",
+  "summary": "В новом чате наставник читает план и результаты проверок."
+}

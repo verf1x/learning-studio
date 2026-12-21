@@ -1,8 +1,8 @@
 # Занятия в Orca
 
-Открой проект из корня хранилища. Создай вкладку Codex в этой папке. По учебному запросу из корня Codex может выбрать локальный навык `learning-studio`. Если запрос не распознан, напиши `$learning-studio Продолжим Linux, у меня 40 минут`. Отдельная рабочая копия для занятия не нужна.
+Открой корень репозитория. Создай вкладку Codex в этой папке. По учебному запросу из корня Codex может выбрать локальный навык `learning-studio`. Если запрос не распознан, напиши `$learning-studio Продолжим Linux, у меня 40 минут`. Отдельная рабочая копия для занятия не нужна.
 
-[[01 Projects/DevOps/DevOps — обучение|Открыть DevOps]] · [[99 System/Learning/Workflow|Порядок занятия]] · [[99 System/Learning/Assessment|Проверка навыка]] · [[99 System/Librarian|Библиотекарь]]
+[[01 Projects/DevOps/DevOps|Открыть DevOps]] · [[99 System/Learning/Workflow|Порядок занятия]] · [[99 System/Learning/Assessment|Проверка навыка]] · [[99 System/Librarian|Библиотекарь]]
 
 ## Восемь команд
 
@@ -46,10 +46,10 @@
 
 ## Запуск ролей
 
-Для отдельной вкладки в PowerShell можно выполнить команду из корня хранилища.
+Для отдельной вкладки в PowerShell можно выполнить команду из любой папки.
 
 ```powershell
-orca agent launch --agent codex --surface chat --worktree "path:$($PWD.Path)" --prompt 'Продолжим Linux, у меня 40 минут' --json
+orca agent launch --agent codex --worktree "path:$((Get-Location).Path)" --prompt 'Продолжим Linux, у меня 40 минут' --json
 ```
 
 Для ручного запуска помощника в новой вкладке укажи «Прочти `.codex/agents/<имя>.toml` и действуй по этой роли». Добавь область, одну цель, разрешённые источники, ожидаемый результат и свободный путь от корня. Имена ролей — `mentor`, `researcher`, `studio`, `practice_engineer` и `examiner`. Для обслуживания всего хранилища есть `librarian`. В основной сессии Mentor может поручить задачу одноимённому агенту Codex.

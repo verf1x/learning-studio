@@ -1,0 +1,13 @@
+{
+ "scene":"swimlanes","title":"Кто ждёт, когда оба vCPU заняты?",
+ "topic":"Linux   /   Три процесса · модель очереди",
+ "axis":{"start":0,"end":12,"step":1,"unit":"шаги"},
+ "highlight":"A",
+ "lanes":[
+  {"name":"vCPU 1","icon":"cpu","slots":["A","C","B","A","C","B","A","C","B","A","C","B"]},
+  {"name":"vCPU 2","icon":"cpu","slots":["B","A","C","B","A","C","B","A","C","B","A","C"]},
+  {"name":"Очередь","icon":"clock","slots":["C","B","A","C","B","A","C","B","A","C","B","A"],"waiting":true}
+ ],
+ "key":"Процесс A   /   8 шагов работы · 4 шага ожидания",
+ "summary":"На каждом шаге два процесса работают, а третий ждёт."
+}
