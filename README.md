@@ -45,6 +45,7 @@ node ../learning-studio-lib/install.mjs install
 | --- | --- |
 | Создать направление или продолжить занятия | [init-studio](skills/init-studio/SKILL.md) или [learning-studio](skills/learning-studio/SKILL.md) |
 | Получить схему или попросить видео | [learning-infographic](skills/learning-infographic/SKILL.md) или [learning-video](skills/learning-video/SKILL.md) |
+| Сделать PDF-презентацию или автономный HTML-урок | [learning-slides](skills/learning-slides/SKILL.md) или [learning-html](skills/learning-html/SKILL.md) |
 | Выделить общие принципы или проверить записи | [concepts](skills/concepts/SKILL.md) или [librarian](skills/librarian/SKILL.md) |
 
 Для тренажёров и инструкций агент сам подключает [impeccable](skills/impeccable/SKILL.md) и [writing-for-agents](skills/writing-for-agents/SKILL.md).

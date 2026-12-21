@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML-уроки Learning Studio"
+  short_description: "Автономный урок с самопроверкой в браузере"
+  default_prompt: "Используй $learning-html, чтобы создать HTML-урок по текущей теме."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Презентации Learning Studio"
+  short_description: "Учебные слайды в PDF в формате 16:9"
+  default_prompt: "Используй $learning-slides, чтобы собрать PDF-презентацию по текущей теме."
