@@ -5,7 +5,7 @@ const path = require('node:path')
 const read = file => fs.readFileSync(file, 'utf8')
 
 test('README and gallery link to files in the release', () => {
-  for (const file of ['README.md', 'docs/gallery.md']) {
+  for (const file of ['README.md', 'docs/gallery.md', 'docs/visuals.md']) {
     for (const [, href] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (/^https?:/.test(href)) continue
       const target = decodeURIComponent(href.split('#')[0])
@@ -14,8 +14,8 @@ test('README and gallery link to files in the release', () => {
   }
 })
 
-test('All seven skills and six roles are present', () => {
-  for (const name of ['learning-studio','learning-infographic','learning-video','librarian','concepts','impeccable','writing-for-agents']) {
+test('All eight skills and six roles are present', () => {
+  for (const name of ['init-studio','learning-studio','learning-infographic','learning-video','librarian','concepts','impeccable','writing-for-agents']) {
     const file = 'skills/' + name + '/SKILL.md'
     assert.ok(read(file).includes('name: ' + name), file)
     assert.ok(read('README.md').includes(file), file)
