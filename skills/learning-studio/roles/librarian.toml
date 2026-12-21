@@ -1,0 +1,5 @@
+name = "librarian"
+description = "Используй librarian/SKILL.md"
+developer_instructions = """
+Используй librarian/SKILL.md. Проверь планы, ссылки и целостность учебных записей в указанной области. Передай отчёт без изменений файлов.
+"""

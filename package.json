@@ -6,13 +6,21 @@
   },
   "scripts": {
     "browser": "playwright-core install chromium",
-    "test": "node --test \"99 System/Learning/learning.test.mjs\" tests/portable.test.mjs .agents/skills/learning-infographic/scripts/graph.test.cjs tests/docs.test.cjs",
-    "test:core": "node --test \"99 System/Learning/learning.test.mjs\" tests/portable.test.mjs",
-    "png": "node .agents/skills/learning-infographic/scripts/render.cjs",
-    "video": "node .agents/skills/learning-video/scripts/render.cjs"
+    "test": "node --test tests/*.test.* skills/learning-infographic/scripts/graph.test.cjs",
+    "test:core": "node --test tests/portable.test.mjs tests/install.test.mjs",
+    "png": "node skills/learning-infographic/scripts/render.cjs",
+    "video": "node skills/learning-video/scripts/render.cjs"
   },
   "dependencies": {
     "elkjs": "0.12.2",
     "playwright-core": "1.62.1"
-  }
+  },
+  "version": "0.2.0",
+  "bin": {
+    "learning-studio": "install.mjs"
+  },
+  "files": [
+    "skills",
+    "install.mjs"
+  ]
 }

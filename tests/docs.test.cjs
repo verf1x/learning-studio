@@ -16,12 +16,12 @@ test('README and gallery link to files in the release', () => {
 
 test('All seven skills and six roles are present', () => {
   for (const name of ['learning-studio','learning-infographic','learning-video','librarian','concepts','impeccable','writing-for-agents']) {
-    const file = '.agents/skills/' + name + '/SKILL.md'
+    const file = 'skills/' + name + '/SKILL.md'
     assert.ok(read(file).includes('name: ' + name), file)
     assert.ok(read('README.md').includes(file), file)
   }
   for (const role of ['mentor','studio','researcher','practice_engineer','examiner','librarian']) {
-    assert.ok(read('.codex/agents/' + role + '.toml').length > 100)
+    assert.ok(read('skills/learning-studio/roles/' + role + '.toml').length > 100)
   }
 })
 

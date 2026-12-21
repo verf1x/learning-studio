@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,cpSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {resolve,join} from 'node:path'
 import {spawnSync} from 'node:child_process'
-const cli=resolve(process.env.STUDIO_CLI||'.agents/skills/learning-studio/scripts/studio.mjs')
+const cli=resolve(process.env.STUDIO_CLI||'skills/learning-studio/scripts/studio.mjs')
 test('Install-independent records, review, duplicate and conflict handling',t=>{
  const root=mkdtempSync(join(tmpdir(),'studio-check-'))
  t.after(()=>rmSync(root,{recursive:true,force:true}))

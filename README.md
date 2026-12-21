@@ -1,36 +1,33 @@
 # Learning Studio
 
-Учишься в чате с агентом. Выбираешь навык, решаешь задачу и показываешь результат. Наставник записывает, что получилось самостоятельно, где понадобилась помощь и с чего начать в следующий раз.
+Learning Studio — библиотека скиллов для обучения в любом проекте. Учишься в чате с агентом. Выбираешь навык, решаешь задачу и показываешь результат. Наставник записывает, что получилось самостоятельно, где понадобилась помощь и с чего начать в следующий раз.
 
 > Хочу разобраться в сетях. У меня 25 минут. Давай научимся определять, когда пакет пойдёт через шлюз.
 
 ![Ученик общается с наставником. Наставник подключает визуальные инструменты и ведёт программу и проверки в проекте.](docs/diagrams/system-overview.png)
 
-[Быстрый старт](#быстрый-старт) · [Скиллы](#скиллы) · [Занятие](#занятие) · [Галерея](docs/gallery.md) · [Перенос в другой проект](#перенос-в-другой-проект)
+[Быстрый старт](#быстрый-старт) · [Скиллы](#скиллы) · [Занятие](#занятие) · [Галерея](docs/gallery.md)
 
 ## Быстрый старт
 
-Для полной студии открой корень репозитория в среде, где агент может читать и менять файлы. Подойдут Orca с Codex или другой агент с доступом к проекту. Для скриптов нужен Node.js 22 или новее. Для клонирования через GitHub CLI войди в аккаунт с доступом к приватному репозиторию.
+Из корня своего проекта запусти команду. Нужны Node.js 22+, npm, Git и SSH-доступ к приватному репозиторию.
 
 ```sh
-gh repo clone verf1x/learning-studio
-cd learning-studio
-npm run test:core
+npx --yes --package=git+ssh://git@github.com/verf1x/learning-studio.git learning-studio install
 ```
 
-Начни с готового [направления DevOps](01%20Projects/DevOps/DevOps.md) или опиши свою цель. Можно написать обычным языком. Если агент сам не подхватил скилл, дай ему эту инструкцию.
+Команда копирует семь папок в `.agents/skills/`. Для другой среды укажи её каталог скиллов после `install`. При конфликте имён установка останавливается до копирования. Файлы проекта и его зависимости остаются на месте.
+
+Можно установить библиотеку вручную. Склонируй репозиторий в отдельную папку, скопируй содержимое [skills](skills) в каталог скиллов своей среды и открой проект ученика. Для занятий в чате достаточно одной папки [learning-studio](skills/learning-studio). Для графики оставь рядом нужные визуальные скиллы.
 
 > Прочитай `.agents/skills/learning-studio/SKILL.md`. Создай направление «Фотография». Хочу определять направление света по теням. Давай первое упражнение на 15 минут.
 
-Для картинок и видео один раз установи зависимости и Chromium. Полная проверка отрисует примеры во временной папке.
+Для обычных занятий установка зависимостей не нужна. Для схем и видео выполни из корня проекта эти команды с учётом выбранного пути установки.
 
 ```sh
-npm ci
-npm run browser
-npm test
+npm ci --prefix .agents/skills/learning-studio/runtime
+node .agents/skills/learning-studio/runtime/node_modules/playwright-core/cli.js install chromium
 ```
-
-Obsidian нужен для просмотра встроенных заметок и таблиц Bases. Открой в нём корень репозитория как хранилище. В обычном редакторе можно читать файлы Markdown напрямую. [Инструкция для Orca](99%20System/Learning/Orca.md) · [Настройки обучения](99%20System/Learning/Profile.md)
 
 ## Скиллы
 
@@ -38,15 +35,13 @@ Obsidian нужен для просмотра встроенных замето�
 
 | Скилл | Кто вызывает | Пример |
 | --- | --- | --- |
-| [learning-studio](.agents/skills/learning-studio/SKILL.md) | Ты. Основной вход в студию | `$learning-studio Продолжим DevOps, у меня 30 минут` |
-| [learning-infographic](.agents/skills/learning-infographic/SKILL.md) | Ты или наставник, когда нужна картинка | `$learning-infographic Покажи в PNG путь пакета до и после смены маски` |
-| [learning-video](.agents/skills/learning-video/SKILL.md) | Только по твоей просьбе о видео | `$learning-video Покажи в MP4, как меняется получатель кадра` |
-| [concepts](.agents/skills/concepts/SKILL.md) | Ты, когда хочешь обобщить материал | `$concepts Выдели общие принципы из заметок DevOps, пока без записи` |
-| [librarian](.agents/skills/librarian/SKILL.md) | Ты, для проверки хранилища | `$librarian Проверь ссылки и дубли в 01 Projects/DevOps, ничего не меняй` |
-| [impeccable](.agents/skills/impeccable/SKILL.md) | Агент при создании HTML-тренажёра | Проверяет компоновку, состояния и доступность интерфейса |
-| [writing-for-agents](.agents/skills/writing-for-agents/SKILL.md) | Агент при доработке студии | Уточняет инструкции в SKILL.md и AGENTS.md |
-
-Для локальной проверки библиотекарю нужны Python и PyYAML. [Порядок аудита](99%20System/Librarian.md)
+| [learning-studio](skills/learning-studio/SKILL.md) | Ты. Основной вход в студию | `$learning-studio Продолжим DevOps, у меня 30 минут` |
+| [learning-infographic](skills/learning-infographic/SKILL.md) | Ты или наставник, когда нужна картинка | `$learning-infographic Покажи в PNG путь пакета до и после смены маски` |
+| [learning-video](skills/learning-video/SKILL.md) | Только по твоей просьбе о видео | `$learning-video Покажи в MP4, как меняется получатель кадра` |
+| [concepts](skills/concepts/SKILL.md) | Ты, когда хочешь обобщить материал | `$concepts Выдели общие принципы из заметок DevOps, пока без записи` |
+| [librarian](skills/librarian/SKILL.md) | Ты, для проверки хранилища | `$librarian Проверь ссылки и дубли в learning/devops, ничего не меняй` |
+| [impeccable](skills/impeccable/SKILL.md) | Агент при создании HTML-тренажёра | Проверяет компоновку, состояния и доступность интерфейса |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Агент при доработке студии | Уточняет инструкции в SKILL.md и AGENTS.md |
 
 ## Занятие
 
@@ -54,13 +49,13 @@ Obsidian нужен для просмотра встроенных замето�
 
 Попробуй пройти один цикл на примере маршрутизации.
 
-1. **Цель.** «Хочу понять, кому компьютер отправит первый кадр». Наставник читает [программу](01%20Projects/DevOps/Roadmap.md) и [текущий шаг](01%20Projects/DevOps/Progress.md), затем договаривается с тобой, как проверить ответ.
+1. **Цель.** «Хочу понять, кому компьютер отправит первый кадр». Наставник читает план и последние записи, затем договаривается с тобой, как проверить ответ.
 2. **Прогноз.** У клиента адрес `192.168.1.10/24`, у сервера — `192.168.1.150`. Кто получит кадр первым, сервер или шлюз? Объясни выбор до запуска опыта.
-3. **Практика.** Открой [тренажёр маршрутизации](01%20Projects/DevOps/05%20Studio/packet-route.html) локально в браузере. Измени маску на `/25`. Снова сделай прогноз и проверь его. Если застрял, напиши «Дай одну подсказку».
+3. **Практика.** Открой [тренажёр маршрутизации](docs/examples/packet-route.html) локально в браузере. Измени маску на `/25`. Снова сделай прогноз и проверь его. Если застрял, напиши «Дай одну подсказку».
 4. **Разбор.** Пришли свой прогноз, наблюдение и объяснение. Наставник сверит их с критерием и предложит новый пример для самостоятельной проверки.
 5. **Итог.** Напиши «Итог». Наставник сохранит результат, подсказки и следующий шаг. В новом чате напиши «Продолжим DevOps» или «Что пора повторить?».
 
-Разовый вопрос остаётся в чате. Просмотр урока сам по себе не подтверждает навык. По [шкале от 0 до 6](99%20System/Learning/Assessment.md) решение с подсказкой даёт уровень 3, самостоятельное решение с проверкой — 4, перенос на новый случай — 5. Интервал повторения зависит от результата. Ступени составляют 1, 3, 7, 14 и 30 дней.
+Разовый вопрос остаётся в чате. Просмотр урока сам по себе не подтверждает навык. По [шкале от 0 до 6](skills/learning-studio/references/assessment.md) решение с подсказкой даёт уровень 3, самостоятельное решение с проверкой — 4, перенос на новый случай — 5. Интервал повторения зависит от результата. Ступени составляют 1, 3, 7, 14 и 30 дней.
 
 ## Роли агентов
 
@@ -68,21 +63,25 @@ Obsidian нужен для просмотра встроенных замето�
 
 ![Mentor подключает Researcher, Studio, Practice Engineer и Examiner](docs/diagrams/tree-overview.png)
 
-[Наставник](.codex/agents/mentor.toml) ведёт диалог и обновляет прогресс. [Исследователь](.codex/agents/researcher.toml) сверяет источники, [Studio](.codex/agents/studio.toml) готовит наглядный опыт, [инженер практики](.codex/agents/practice_engineer.toml) проектирует задачу и критерий.
+[Наставник](skills/learning-studio/roles/mentor.toml) ведёт диалог и обновляет прогресс. [Исследователь](skills/learning-studio/roles/researcher.toml) сверяет источники, [Studio](skills/learning-studio/roles/studio.toml) готовит наглядный опыт, [инженер практики](skills/learning-studio/roles/practice_engineer.toml) проектирует задачу и критерий.
 
-Для независимой проверки [экзаменатор](.codex/agents/examiner.toml) получает только задание, критерий и ответ в отдельной сессии. Если среда не поддерживает отдельные сессии, работу проверяет сам наставник. Шестая роль, [библиотекарь](.codex/agents/librarian.toml), отвечает за порядок в хранилище и подключается отдельно.
+Для независимой проверки [экзаменатор](skills/learning-studio/roles/examiner.toml) получает только задание, критерий и ответ в отдельной сессии. Если среда не поддерживает отдельные сессии, работу проверяет сам наставник. Шестая роль, [библиотекарь](skills/learning-studio/roles/librarian.toml), отвечает за порядок в хранилище и подключается отдельно.
 
 ## Где что лежит
 
-| Папка | Содержимое |
-| --- | --- |
-| [01 Projects](01%20Projects) | По папке на направление. Roadmap.md задаёт программу, Sources.md хранит источники, Progress.md подсказывает следующий шаг |
-| [99 System/Learning](99%20System/Learning) | [Порядок занятия](99%20System/Learning/Workflow.md), методика, оценивание, скрипты создания направления и записи попыток |
-| [Шаблоны](99%20System/Templates/Learning) и [таблицы](99%20System/Bases/Learning) | Формы учебных записей и представления для Obsidian |
-| [.agents/skills](.agents/skills) и [.codex/agents](.codex/agents) | Семь скиллов и шесть описаний ролей |
-| [assets](assets) и [docs/diagrams](docs/diagrams) | Готовые примеры и исходники трёх схем этой страницы |
+**В библиотеке** папка [skills](skills) содержит инструкции, скрипты, шрифты, SVG и шаблоны. Внутри основного скилла лежат [методика](skills/learning-studio/references/Methodology.md), [порядок занятия](skills/learning-studio/references/session.md) и [шесть описаний ролей](skills/learning-studio/roles). Агент читает роли по задаче. Установщик не регистрирует отдельных агентов в настройках среды.
 
-В примере DevOps нет истории ученика. Для личных занятий удобно завести отдельную рабочую копию. Записи полного режима попадают в `01 Projects`. Проверь их перед отправкой изменений на GitHub.
+**В твоём проекте** при создании направления появится папка с планом и событиями. Например, после первого занятия по фотографии структура может выглядеть так.
+
+```text
+learning/
+└── photography/
+    ├── plan.md
+    └── events/
+        └── 2026-12-21-light-1.json
+```
+
+В плане хранятся цель, темы и источники. В событиях — работа ученика, критерий, подсказки и следующий шаг. Команда `status` вычисляет очередь повторений по событиям. Чтобы оставить историю локально, добавь `/learning/` в .gitignore своего проекта.
 
 ## Инфографика и видео
 
@@ -90,27 +89,19 @@ Obsidian нужен для просмотра встроенных замето�
 
 В [галерее](docs/gallery.md) собраны 34 PNG с исходниками. Для архитектуры и вложенных групп есть автоматическая компоновка ELK.js. Для изменений во времени подойдут [Timeline](assets/scenes/timeline-overview.png) и [Swimlanes](assets/scenes/swimlanes-overview.png), для сравнения — [Before / After](assets/scenes/before-after-overview.png), для детализации — [Anatomy](assets/scenes/anatomy-overview.png) и [Code Breakdown](assets/scenes/code-breakdown-overview.png).
 
-Агент выбирает [пример сцены](.agents/skills/learning-infographic/assets/examples), подставляет данные урока и проверяет PNG. В [библиотеке оборудования](.agents/skills/learning-infographic/assets/objects) у каждого из 12 SVG есть JSON с точками для выносок. [Как добавить объект](.agents/skills/learning-infographic/references/equipment.md)
+Агент выбирает [пример сцены](skills/learning-infographic/assets/examples), подставляет данные урока и проверяет PNG. В [библиотеке оборудования](skills/learning-infographic/assets/objects) у каждого из 12 SVG есть JSON с точками для выносок. [Как добавить объект](skills/learning-infographic/references/equipment.md)
 
 ### Экспорт
 
-Запусти команду из корня. Для повторного рендера выбери новую выходную папку.
+Следующие команды предназначены для разработки библиотеки. В корне её клона выполни npm ci, затем npm run browser и npm test. Для повторного рендера выбери новую выходную папку.
 
 ```sh
 npm run png -- docs/diagrams/system.json output/system
-npm run png -- .agents/skills/learning-infographic/assets/examples/swimlanes.json output/swimlanes
+npm run png -- skills/learning-infographic/assets/examples/swimlanes.json output/swimlanes
 ```
 
-Для MP4 нужен FFmpeg с libx264 в PATH. Примеры видео — [маршрут пакета](assets/scenes/route.mp4) и [временное окно](assets/scenes/window.mp4). Для самостоятельного опыта есть ещё [тренажёр очереди CPU](01%20Projects/DevOps/05%20Studio/cpu-queue.html).
+Для MP4 нужен FFmpeg с libx264 в PATH. Примеры видео — [маршрут пакета](assets/scenes/route.mp4) и [временное окно](assets/scenes/window.mp4). Для самостоятельного опыта есть ещё [тренажёр очереди CPU](docs/examples/cpu-queue.html).
 
 ```sh
-npm run video -- .agents/skills/learning-studio/assets/scenes/route.json output/route
+npm run video -- skills/learning-studio/assets/scenes/route.json output/route
 ```
-
-## Перенос в другой проект
-
-Для занятий прямо в существующем проекте скопируй туда папку [learning-studio](.agents/skills/learning-studio) целиком в `.agents/skills/`. Можно поручить это агенту.
-
-> Скопируй из приватного репозитория verf1x/learning-studio папку .agents/skills/learning-studio в этот проект по тому же пути. Прочитай SKILL.md. Создай план изучения тестирования и начни с одной задачи.
-
-Если в корне нет `99 System/Learning/Workflow.md`, включается [переносной режим](.agents/skills/learning-studio/references/portable.md). Для него достаточно Node.js. План лежит в `learning/<id>/plan.md`, итоги — в `learning/<id>/events/`. Добавь `/learning/` в .gitignore принимающего проекта, если хочешь оставить записи локально. Для графики, видео, таблиц и всех шести ролей используй полную копию студии.

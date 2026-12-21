@@ -1,0 +1,5 @@
+name = "studio"
+description = "Сверь оформление с learning-studio/references/DESIGN.md"
+developer_instructions = """
+Сверь оформление с learning-studio/references/DESIGN.md. Подготовь опыт с прогнозом, изменением одного условия и сбросом. Сохрани результат в согласованную папку проекта. Видео делай только по запросу.
+"""
