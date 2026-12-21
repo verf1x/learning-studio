@@ -44,6 +44,7 @@ node ../learning-studio-lib/install.mjs install
 | Когда нужен | Что вызвать |
 | --- | --- |
 | Создать направление или продолжить занятия | [init-studio](skills/init-studio/SKILL.md) или [learning-studio](skills/learning-studio/SKILL.md) |
+| Разобрать программу по строкам и подготовиться к защите лабораторной | [explain-program](skills/explain-program/SKILL.md) |
 | Получить схему или попросить видео | [learning-infographic](skills/learning-infographic/SKILL.md) или [learning-video](skills/learning-video/SKILL.md) |
 | Выделить общие принципы или проверить записи | [concepts](skills/concepts/SKILL.md) или [librarian](skills/librarian/SKILL.md) |
 

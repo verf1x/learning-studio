@@ -17,7 +17,7 @@ test('Only skills are installed, learner data starts in the caller project', t=>
   assert.deepEqual(readdirSync(cwd).sort(),['.agents','package.json'])
   assert.equal(readFileSync(pkg,'utf8'),'{}')
   const dest=join(cwd,'.agents','skills')
-  assert.equal(readdirSync(dest).length,8)
+  assert.equal(readdirSync(dest).length,9)
   const skill=join(dest,'learning-studio','SKILL.md')
   writeFileSync(skill,'custom')
   assert.notEqual(install().status,0)
