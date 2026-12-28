@@ -1,54 +1,67 @@
 # Learning Studio
 
-Учись в чате с агентом. Студия сохраняет план, практику и результаты в твоей папке, чтобы в новом чате можно было продолжить с места остановки.
+**English** · [Русский](README.ru.md)
 
-## Как начать в пустой папке
+Learn with an agent in chat. Learning Studio keeps your plan, practice work and results in your project folder so you can pick up where you left off in a new chat.
 
-1. Создай пустую папку и открой её в редакторе с агентом. Понадобятся Node.js 22+, Git и SSH-доступ к приватному репозиторию.
-2. Отправь агенту это сообщение.
+## Start in an empty folder
 
-> Установи Learning Studio из git@github.com:verf1x/learning-studio.git по инструкции в README. Запусти init-studio в текущей папке.
+Open an empty folder in your editor. You'll need Node.js 22+, Git and SSH access to the private repository. Send your agent this message.
+
+> Install Learning Studio from git@github.com:verf1x/learning-studio.git using the README instructions. Run init-studio in the current folder.
 
 <details>
-<summary>Установить самостоятельно через терминал</summary>
+<summary>Install from the terminal</summary>
 
-Из пустой папки выполни команды. Библиотека скачается в соседнюю папку, а скиллы появятся в `.agents/skills/` текущего проекта.
+Run these commands in the empty folder. Git clones the library into a sibling folder. The installer copies the skills into `.agents/skills/` in your project.
 
 ```sh
 git clone git@github.com:verf1x/learning-studio.git ../learning-studio-lib
 node ../learning-studio-lib/install.mjs install
 ```
 
-Если библиотека уже скачана, обнови её командой `git -C ../learning-studio-lib pull --ff-only`. Чтобы добавить недостающие скиллы и сохранить установленные версии, выполни `node ../learning-studio-lib/install.mjs install --missing`.
+If you already have the library, update it with `git -C ../learning-studio-lib pull --ff-only`. Run `node ../learning-studio-lib/install.mjs install --missing` to add missing skills and keep your installed versions.
 
-В чате напиши `$init-studio`. Если агент не распознаёт команду, попроси его прочитать `.agents/skills/init-studio/SKILL.md` и следовать инструкции.
+Type `$init-studio` in chat. If your agent doesn't recognize it, ask it to follow `.agents/skills/init-studio/SKILL.md`.
 
 </details>
 
-3. Ответь на вопрос **«Что хочешь изучить и что хотелось бы уметь в итоге?»** Можно сразу добавить ответ к первому сообщению.
+Tell the agent **what you want to learn and what you want to be able to do**. You can include this in your first message.
 
-**Коротко** — «Фотография. С чего начать, реши сам».
+> I want to learn photography. Pick a starting point for me.
 
-**Подробно** — «Хочу за месяц научиться снимать портреты у окна. Снимаю на телефон, есть 20 минут по вечерам. Начнём со света и теней».
+Or give the agent a specific goal.
 
-Агент составит план и предложит первое упражнение. В `learning/<тема>/` появятся план `plan.md`, папки для работ `practice/`, материалов `assets/` и результатов `events/`.
+> I want to take portraits by a window with my phone within a month. I have 20 minutes each evening. Let's start with light and shadow.
 
-## Как проходит занятие
+The agent drafts a plan and suggests a first exercise. Under `learning/<topic>/`, you'll find `plan.md`, your work in `practice/`, resources in `assets/` and results in `events/`.
 
-![Цель, прогноз, практика и разбор](docs/diagrams/steps-overview.png)
+## How a session works
 
-В конце напиши **«Итог»**. Наставник сохранит результат и следующий шаг. В новом чате в той же папке напиши **«Продолжим фотографию»** или **«Что пора повторить?»**.
+Predict an outcome, work through an example with the mentor, then try an exercise and get feedback.
 
-## Скиллы
+Say **“Wrap up”** to save your result and next step. In a new chat in the same folder, ask “Can we continue photography?” or “What should I review today?”
 
-| Когда нужен | Что вызвать |
+## Which skill should I use?
+
+Start a topic with `$init-studio` or resume with `$learning-studio`. You can also ask for a resource directly. For example, try “Use $explain-program to add hints to the loops in main.py.”
+
+![New and returning learners meet in learning-studio. Choose extra skills by task.](docs/diagrams/pipeline-en.png)
+
+| Skill | When to use it |
 | --- | --- |
-| Создать направление или продолжить занятия | [init-studio](skills/init-studio/SKILL.md) или [learning-studio](skills/learning-studio/SKILL.md) |
-| Разобрать программу по строкам и подготовиться к защите лабораторной | [explain-program](skills/explain-program/SKILL.md) |
-| Получить схему или попросить видео | [learning-infographic](skills/learning-infographic/SKILL.md) или [learning-video](skills/learning-video/SKILL.md) |
-| Сделать PDF-презентацию или автономный HTML-урок | [learning-slides](skills/learning-slides/SKILL.md) или [learning-html](skills/learning-html/SKILL.md) |
-| Выделить общие принципы или проверить записи | [concepts](skills/concepts/SKILL.md) или [librarian](skills/librarian/SKILL.md) |
+| [init-studio](skills/init-studio/SKILL.md) | Sets up a new topic, asks about your goal and drafts a plan with a first exercise. |
+| [learning-studio](skills/learning-studio/SKILL.md) | Runs a session, checks your work and saves a summary when you ask. Uses earlier results to resume or review. |
+| [learning-infographic](skills/learning-infographic/SKILL.md) | Turns a process, comparison or concept into a PNG diagram or illustration. |
+| [learning-slides](skills/learning-slides/SKILL.md) | Builds a 16∶9 PDF slide deck for presenting a topic. |
+| [learning-html](skills/learning-html/SKILL.md) | Creates a standalone browser lesson with self-checks. |
+| [explain-program](skills/explain-program/SKILL.md) | Builds an HTML walkthrough of your source code with hints for lines, blocks and procedures. Useful for a lab presentation. |
+| [learning-video](skills/learning-video/SKILL.md) | Creates an MP4 animation or explainer when you explicitly ask for video. |
+| [concepts](skills/concepts/SKILL.md) | On request, finds principles you can reuse and links them to examples from your materials. |
+| [librarian](skills/librarian/SKILL.md) | On request, checks learning records for inconsistencies, broken links and duplicates. |
+| [impeccable](skills/impeccable/SKILL.md) | Designs and reviews interfaces for interactive exercises, including layout, controls and accessibility. |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Helps authors write and edit skill instructions, AGENTS.md and CLAUDE.md. |
 
-Для тренажёров и инструкций агент сам подключает [impeccable](skills/impeccable/SKILL.md) и [writing-for-agents](skills/writing-for-agents/SKILL.md).
+## Further reading (in Russian)
 
-[Устройство студии](docs/diagrams/system-overview.png) · [Роли агентов](docs/diagrams/tree-overview.png) · [Галерея](docs/gallery.md) · [Настройка графики и видео](docs/visuals.md)
+[Session steps](docs/diagrams/steps-overview.png) · [Studio structure](docs/diagrams/system-overview.png) · [Agent roles](docs/diagrams/tree-overview.png) · [Gallery](docs/gallery.md) · [Graphics and video setup](docs/visuals.md)
